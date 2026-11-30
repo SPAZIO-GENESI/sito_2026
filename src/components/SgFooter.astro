@@ -3,7 +3,7 @@ import { u } from '../utils/url'
 ---
 <footer class="bg-muted text-foreground py-16 border-t border-border mt-24" data-pagefind-ignore>
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
 
       <!-- About -->
       <div>
@@ -89,6 +89,15 @@ import { u } from '../utils/url'
             <p class="text-xs text-muted-foreground mt-1">Impact Program non profit</p>
           </div>
         </div>
+      </div>
+
+      <!-- Convenzione -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Convenzione</h3>
+        <a href="https://abaq.it/" target="_blank" rel="noopener noreferrer" class="inline-block hover:opacity-80 transition-opacity">
+          <img src={u('/assets/abaq-logo.png')}
+            alt="ABAQ — Accademia di Belle Arti L'Aquila" class="h-24 w-auto" loading="lazy" />
+        </a>
       </div>
 
     </div>
