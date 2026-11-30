@@ -10,24 +10,27 @@ const artisti = data.artisti as Artista[]
 const ultimeInserite = artisti.slice(-3).reverse()
 
 // ───────────────────────────────────────────────────────────────────────────
-// HERO (sezione ①). Stato attuale = annuncio mostra "Anatomie dell'Altrove"
-// (Caterina Natalucci ed Elisa Turco, 18 novembre 2026). Prima era l'annuncio di
-// "Ca-rez-ze sotto la pioggia" (con rassegna stampa e adesione AMACI/GDC22), prima
-// ancora la vincitrice del contest logo ATTESTAZIONE, la campagna 5×1000 e la
-// mostra in corso. Per il markup di quelle versioni vedi git history di questo file.
+// HERO (sezione ①). Stato attuale = annuncio mostra "Il Salice vede l'Airone"
+// (Piotr Hanzelewicz e Névoa Na Rua, 16 dicembre 2026). Prima era l'annuncio di
+// "Anatomie dell'Altrove" (ora in archivio), "Ca-rez-ze sotto la pioggia", la
+// vincitrice del contest logo ATTESTAZIONE, la campagna 5×1000 e la mostra in
+// corso. Per il markup di quelle versioni vedi git history di questo file.
 // NB: `mostra_corrente.json` resta importato perché la sezione ② (riconoscimenti
 // + adesioni) lo usa a prescindere dall'hero.
 // Gli indicatori compaiono solo con più di una slide: per aggiungere immagini
-// (es. foto del vernissage) basta estendere heroSlides.
-// `fit`/`position`: le slide riempiono il riquadro (object-cover).
+// basta estendere heroSlides.
+// `fit`/`position`: le slide riempiono il riquadro (object-cover). La prima è il
+// ritaglio orizzontale della locandina (titolo); le altre sono opere dal profilo
+// di Névoa Na Rua in /biografie/nevoanarua/.
 // ───────────────────────────────────────────────────────────────────────────
 type HeroSlide = { src: string; alt: string; fit?: string; position?: string }
 const heroSlides: HeroSlide[] = [
-  { src: '/assets/media/18nov_locandinahero.png', alt: "Anatomie dell'Altrove. Il rifugio immaginifico tra trasfigurazione e indagine interiore — Spazio Genesi" },
-  { src: '/assets/media/18nov_Caterina_Natalucci.jpg', alt: "Caterina Natalucci: illustrazione di una figura dai capelli argentei addormentata sull'erba, con un giglio in mano e una farfalla bianca" },
-  { src: '/assets/media/18nov_Elisa_Turco.jpg', alt: "Elisa Turco: pittura a olio di una figura femminile dai capelli neri che galleggia in un'acqua blu notte", position: 'object-[50%_35%]' },
+  { src: '/assets/eventi/il-salice-vede-lairone/hero_titolo.png', alt: "Il Salice vede l'Airone. Proposizioni per una mise en abyme — Spazio Genesi" },
+  { src: '/biografie/nevoanarua/nevoanarua_ramo_isole.jpg', alt: "Névoa Na Rua, Isole: due sagome sul pavimento in mattoni di una cantina in pietra, una in erba sintetica verde e una in PVC nero", position: 'object-[50%_78%]' },
+  { src: '/biografie/nevoanarua/nevoanarua_interpietrazione_museo_exmanifatturatabacchi2024_clean.jpg', alt: "Névoa Na Rua, Inter-pietra-azione: blocco di pietra bianca sospeso con cavi d'acciaio in una sala a volte", position: 'object-[50%_70%]' },
 ]
-const comunicato = '/assets/media/comunicato_stampa_natalucci_turco-ANATOMIE.pdf'
+const locandina = '/assets/eventi/il-salice-vede-lairone/locandina.png'
+const comunicato = '/assets/media/SPAZIOGENESI_il_salice_vede_airone_141226.pdf'
 ---
 <BaseLayout
   title="Spazio Genesi — Arte Contemporanea, L'Aquila"
@@ -36,14 +39,14 @@ const comunicato = '/assets/media/comunicato_stampa_natalucci_turco-ANATOMIE.pdf
 
   <h1 class="sr-only">Spazio Genesi ETS — laboratorio permanente di interazione, Accademia di Belle Arti L'Aquila</h1>
 
-  <!-- ① ANNUNCIO: mostra "Anatomie dell'Altrove" -->
+  <!-- ① ANNUNCIO: mostra "Il Salice vede l'Airone" -->
   <section class="bg-secondary border-b border-border">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-        <!-- Carosello: locandina e opere delle due artiste -->
+        <!-- Carosello: titolo dalla locandina e opere di Névoa Na Rua -->
         <div class="min-w-0 lg:col-span-8 order-1">
-          <a href={encodeURI(u(comunicato))} target="_blank" rel="noopener noreferrer" class="group block">
+          <a href={u(locandina)} target="_blank" rel="noopener noreferrer" class="group block">
             <div id="carousel" class="relative w-full aspect-[2/1] rounded-xl shadow-lg border border-border overflow-hidden" style="background:#faf9f6">
               {heroSlides.map((s, i) => (
                 <img
@@ -54,11 +57,11 @@ const comunicato = '/assets/media/comunicato_stampa_natalucci_turco-ANATOMIE.pdf
                 />
               ))}
               {heroSlides.length > 1 && (
-                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-3 z-10">
                   {heroSlides.map((_, i) => (
                     <button
                       type="button"
-                      class={`carousel-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-white' : 'bg-white/40'}`}
+                      class={`carousel-dot relative w-3.5 h-3.5 rounded-full ring-1 ring-black/40 shadow transition-colors before:content-[''] before:absolute before:-inset-2 cursor-pointer ${i === 0 ? 'bg-white' : 'bg-white/40'}`}
                       data-index={i}
                       aria-label={`Immagine ${i + 1}`}
                     />
@@ -67,37 +70,35 @@ const comunicato = '/assets/media/comunicato_stampa_natalucci_turco-ANATOMIE.pdf
               )}
             </div>
           </a>
+
+          <!-- Opere presentate presso (banner unico con i loghi, senza alterazioni), centrato sotto il carosello -->
+          <div class="mt-5 flex justify-center">
+            <img
+              src={u('/assets/eventi/il-salice-vede-lairone/biennale_senseable_banner.png')}
+              alt="Con opere presentate presso: Biennale Città di Penne, XXI edizione, e Senseable, Simposio sulle arti elettroniche, 4/5 settembre 2026 Reggio Calabria"
+              class="w-full max-w-xl h-auto"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <!-- Testo + CTA -->
         <div class="min-w-0 lg:col-span-4 order-2">
-          <span class="text-accent font-semibold text-sm uppercase tracking-wider">Prossima mostra · Mercoledì 18 novembre, ore 18.00</span>
-          <h2 class="mt-3 mb-2 text-foreground text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.015em]">Anatomie dell'Altrove.</h2>
-          <p class="mb-4 text-lg italic text-foreground/80 leading-snug">Il rifugio immaginifico tra trasfigurazione e indagine interiore</p>
+          <span class="text-accent font-semibold text-sm uppercase tracking-wider">Prossima mostra · Mercoledì 16 dicembre, ore 18.00</span>
+          <h2 class="mt-3 mb-2 text-foreground text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] tracking-[-0.015em]">Il Salice vede l'Airone.</h2>
+          <p class="mb-4 text-lg italic text-foreground/80 leading-snug">Proposizioni per una mise en abyme</p>
           <p class="text-muted-foreground leading-relaxed mb-6">
-            Pittura a olio, incisione e grafica d'arte di
-            <a href={u('/biografie/caterinanatalucci/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Caterina Natalucci</a>
-            e <a href={u('/biografie/elisaturco/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Elisa Turco</a>:
-            il corpo femminile e la creatura non umana come proiezioni di ciò che resta inespresso,
-            la natura come estensione della psiche, un paesaggio interiore in cui rispecchiarsi.
-            A cura di <a href={u('/biografie/gemmamarialacecilia/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Gemma Maria la Cecilia</a>
-            e <a href={u('/biografie/manuelavalloscuro/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Manuela Valloscuro</a>.
-            Visitabile fino al 12 dicembre su appuntamento.
+            Mostra bipersonale di
+            <a href={u('/biografie/piotrhanzelewicz/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Piotr Hanzelewicz</a>
+            e <a href={u('/biografie/nevoanarua/')} class="text-foreground font-semibold underline decoration-border underline-offset-2 hover:text-accent transition-colors">Névoa Na Rua</a>,
+            a cura di <strong class="text-foreground">Francesca Perniola</strong>: corpo e spazio si producono
+            attraverso una relazione di contatto, e il residuo diventa la posizione da cui ripensarla,
+            con uno slittamento «dalla trasparenza all'opacità» che usa la mise en abyme come principio di senso.
+            Visitabile fino al 16 gennaio 2027, ingresso libero su appuntamento.
           </p>
 
-          <!-- Con il supporto di (immagine unica con i due loghi) -->
-          <a href="https://abaq.it/" target="_blank" rel="noopener noreferrer"
-            class="block mb-6 rounded-lg border border-border bg-white p-3 hover:border-accent transition-colors">
-            <img
-              src={u('/assets/media/18nov_conv.png')}
-              alt="Con il supporto di Accademia di Belle Arti dell'Aquila e Dipartimento di Grafica, Design e Nuovi Media"
-              class="w-full max-w-xs mx-auto h-auto"
-              loading="lazy"
-            />
-          </a>
-
           <div>
-            <a href={encodeURI(u(comunicato))} target="_blank" rel="noopener noreferrer"
+            <a href={u(comunicato)} target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
               Leggi il comunicato
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"

@@ -1,5 +1,18 @@
 [
   {
+    "id": "anatomie-dellaltrove",
+    "titolo": "ANATOMIE DELL'ALTROVE",
+    "data": "18 Novembre 2026",
+    "anno": 2026,
+    "tipo": "Mostra",
+    "artiste": ["Caterina Natalucci", "Elisa Turco"],
+    "curatrice": "Gemma Maria la Cecilia",
+    "tags": ["Pittura a olio", "Incisione", "Grafica d'arte", "Arte Contemporanea"],
+    "descrizione": "Caterina Natalucci ed Elisa Turco: il rifugio immaginifico tra trasfigurazione e indagine interiore, tra pittura a olio, incisione e grafica d'arte. Arte contemporanea, Spazio Genesi L'Aquila, novembre 2026.",
+    "comunicato": "/assets/eventi/anatomie-dellaltrove/comunicato.pdf",
+    "href": "/archivio/anatomie-dellaltrove/"
+  },
+  {
     "id": "carezze-sotto-la-pioggia",
     "titolo": "CA-REZ-ZE SOTTO LA PIOGGIA",
     "data": "6 Ottobre 2026",
