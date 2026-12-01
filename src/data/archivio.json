@@ -1,5 +1,18 @@
 [
   {
+    "id": "il-salice-vede-lairone",
+    "titolo": "IL SALICE VEDE L'AIRONE",
+    "data": "16 Dicembre 2026",
+    "anno": 2026,
+    "tipo": "Mostra",
+    "artiste": ["Piotr Hanzelewicz", "Névoa Na Rua"],
+    "curatrice": "Francesca Perniola",
+    "tags": ["Bipersonale", "Installazione", "Opere multimodali", "Arte Contemporanea"],
+    "descrizione": "Piotr Hanzelewicz e Névoa Na Rua: il residuo come posizione da cui ripensare la relazione tra corpo e spazio, tra opacità e mise en abyme. Arte contemporanea, Spazio Genesi L'Aquila, dicembre 2026 – gennaio 2027.",
+    "comunicato": "/assets/media/SPAZIOGENESI_il_salice_vede_airone_141226.pdf",
+    "href": "/archivio/il-salice-vede-lairone/"
+  },
+  {
     "id": "anatomie-dellaltrove",
     "titolo": "ANATOMIE DELL'ALTROVE",
     "data": "18 Novembre 2026",

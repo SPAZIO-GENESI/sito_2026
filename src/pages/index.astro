@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import data from '../data/artisti.json'
 import mostra from '../data/mostra_corrente.json'
+import salice from '../data/eventi/il-salice-vede-lairone.json'
 import { flattenImmagini, extractAbstract } from '../types'
 import type { Artista } from '../types'
 import { u } from '../utils/url'
@@ -31,6 +32,11 @@ const heroSlides: HeroSlide[] = [
 ]
 const locandina = '/assets/eventi/il-salice-vede-lairone/locandina.png'
 const comunicato = '/assets/media/SPAZIOGENESI_il_salice_vede_airone_141226.pdf'
+// Rassegna stampa dell'hero ("Ne hanno parlato"): stessa fonte della pagina evento
+// (`src/data/eventi/il-salice-vede-lairone.json` → `comunicati_stampa`), così basta
+// aggiungere una testata lì e compare in entrambi i posti.
+type Comunicato = { fonte: string; titolo: string; url: string }
+const rassegna = salice.comunicati_stampa as Comunicato[]
 ---
 <BaseLayout
   title="Spazio Genesi — Arte Contemporanea, L'Aquila"
@@ -107,6 +113,19 @@ const comunicato = '/assets/media/SPAZIOGENESI_il_salice_vede_airone_141226.pdf'
               </svg>
             </a>
           </div>
+
+          {rassegna.length > 0 && (
+            <p class="mt-6 text-xs text-muted-foreground leading-relaxed">
+              <span class="uppercase tracking-wider">Ne hanno parlato</span>
+              {rassegna.map((cs) => (
+                <Fragment>
+                  <span class="text-border" aria-hidden="true"> · </span>
+                  <a href={cs.url} target="_blank" rel="noopener noreferrer" title={cs.titolo}
+                    class="underline decoration-border underline-offset-2 hover:text-accent transition-colors">{cs.fonte}</a>
+                </Fragment>
+              ))}
+            </p>
+          )}
         </div>
 
       </div>
