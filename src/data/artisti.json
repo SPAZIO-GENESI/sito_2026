@@ -797,6 +797,32 @@
       "IG": "hanzelewicz",
       "bio": "",
       "img": []
+    },
+    {
+      "cartella": "ariannaricci",
+      "nome": "Arianna Ricci (Divino Regno)",
+      "IG": "divinoregno",
+      "portfolio": "",
+      "bio": "Arianna Ricci nasce nel 2003 ad Avezzano, vive e studia a Roma, frequenta il liceo artistico e consegue il diploma in grafica. Dal 2022 frequenta l'accademia di belle arti di l'Aquila, indirizzo fumetto della scuola di grafica. Ottiene la laurea triennale in fumetto e illustrazione, e sta attualmente concludendo il biennio in fumetto. Dal 2024 entra nel mondo dell'auto produzione e del fumetto underground, esce la sua prima pubblicazione \"OSSA\", prologo della sua serie a fumetti Divino Regno, esistente già sui social da tempo prima. All'inizio del 2025 esce \"SPIRITI\", il primo volume della serie, al quale seguono diverse storie brevi complementari, fino all'uscita di \"Chiaro di Luna\" nel 2026, secondo volume della serie nonché progetto finale per la tesi di laurea. Divino Regno si espande in vari media oltre al fumetto, raccontandosi attraverso animazioni, illustrazioni e dipinti. Tra un volume e l'altro, la storia trova sempre un modo di raccontarsi. La storia più recente è \"OMBRE\", una serie webtoon secondaria nella quale l'autrice prende piena libertà stilistica per sperimentare. Divino Regno, in qualsiasi sua forma narrativa, segue le vicende dei personaggi in un universo di fantasia, che evoca un immaginario urban fantasy di ispirazione gotica, raccontando tematiche di spiritualità e religione in chiave introspettiva.",
+      "img": [
+        {
+          "opere": [
+            {
+              "img": "https://artisti-api.it-e3f.workers.dev/img/ariannaricci/e17bca6c.jpg",
+              "des": "",
+              "deslunga": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cartella": "chiodinoporcino",
+      "nome": "Chiodino Porcino",
+      "IG": "chiodino_porcino",
+      "portfolio": "",
+      "bio": "",
+      "img": []
     }
   ]
 }
