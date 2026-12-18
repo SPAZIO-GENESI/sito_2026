@@ -115,16 +115,17 @@ const rassegna = salice.comunicati_stampa as Comunicato[]
           </div>
 
           {rassegna.length > 0 && (
-            <p class="mt-6 text-xs text-muted-foreground leading-relaxed">
-              <span class="uppercase tracking-wider">Ne hanno parlato</span>
-              {rassegna.map((cs) => (
-                <Fragment>
-                  <span class="text-border" aria-hidden="true"> · </span>
-                  <a href={cs.url} target="_blank" rel="noopener noreferrer" title={cs.titolo}
-                    class="underline decoration-border underline-offset-2 hover:text-accent transition-colors">{cs.fonte}</a>
-                </Fragment>
-              ))}
-            </p>
+            <div class="mt-6 text-xs text-muted-foreground leading-relaxed">
+              <p class="uppercase tracking-wider">Ne hanno parlato</p>
+              <ul class="mt-1 list-disc pl-4 space-y-0.5">
+                {rassegna.map((cs) => (
+                  <li>
+                    <a href={cs.url} target="_blank" rel="noopener noreferrer" title={cs.titolo}
+                      class="underline decoration-border underline-offset-2 hover:text-accent transition-colors">{cs.fonte}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
 

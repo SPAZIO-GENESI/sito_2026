@@ -821,8 +821,18 @@
       "nome": "Chiodino Porcino",
       "IG": "chiodino_porcino",
       "portfolio": "",
-      "bio": "",
-      "img": []
+      "bio": "Chiara Attimonelli nasce nel 2002 a Bari, vive ad Andria e studia presso il liceo di arti figurative di Corato, conseguendo il diploma in arti figurative. Dal 2022 frequenta l'accademia di belle arti di L'aquila, ottenendo nel 2026 la laurea triennale di Fumetto e illustrazione. Attualmente sta portando a termine il biennio di fumetto nella medesima accademia. A giugno del 2026 entra nel mondo delle autoproduzioni a fumetti con la sua prima pubblicazione \"Lucertole del folk: come i numeri primi\", primo volume del magazine e della serie a fumetti. In seguito hanno visto vita altre storie brevi complementari come \" Folk dall'armata\".<br>L'universo delle lucertole non viene espresso sotto forma solo di fumetti ma anche attraverso giocattoli, art toys, peluche e animazioni.<br>In qualsiasi forma esse vengano presentate però, il punto focale delle lucertole resta la voce, personale, del popolo, persino dei posti in cui si vive, e di quanto sia importante farla sentire ai quattro venti.",
+      "img": [
+        {
+          "opere": [
+            {
+              "img": "https://artisti-api.it-e3f.workers.dev/img/chiodinoporcino/6ffd458f.png",
+              "des": "",
+              "deslunga": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
